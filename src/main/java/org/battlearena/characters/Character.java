@@ -1,10 +1,8 @@
 package org.battlearena.characters;
 
-
 import org.battlearena.actions.specialskill.SpecialSkillEnum;
 
 import java.util.Random;
-import java.util.EnumSet;
 
 public abstract class Character {
     protected String name;
@@ -12,20 +10,24 @@ public abstract class Character {
     protected int minHp;
     protected int minAttackDamage;
     protected int maxAttackDamage;
-    protected EnumSet<SpecialSkillEnum> specialSkills;
+    protected SpecialSkillEnum specialSkill;
     protected Random random;
 
-
-    protected Character(String name, int maxHp, int minHp,
-                        int minAttackDamage, int maxAttackDamage,
-                        EnumSet<SpecialSkillEnum> specialSkills) {
+    protected Character(
+            String name,
+            int maxHp,
+            int minHp,
+            int minAttackDamage,
+            int maxAttackDamage,
+            SpecialSkillEnum specialSkill
+    ) {
         this.name = name;
         this.maxHp = maxHp;
         this.minHp = minHp;
         this.minAttackDamage = minAttackDamage;
         this.maxAttackDamage = maxAttackDamage;
-        this.specialSkills = specialSkills;
-        this.random = new Random();
+        this.specialSkill = specialSkill;
+        this.random = new Random(); // Is this dead code?
     }
 
     public String getName() {
@@ -48,11 +50,7 @@ public abstract class Character {
         return minHp;
     }
 
+    public SpecialSkillEnum getSpecialSkill() {
+        return specialSkill;
+    }
 }
-
-//      special skills needs some extra thinking depending on how we'll use it.
-//      public EnumSet<SpecialSkillEnum> getSpecialSkills() { return specialSkills;}
-
-
-
-
