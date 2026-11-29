@@ -11,8 +11,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SpecialSkillTest {
     Player opponent;
-    SpecialSkill specialSkill;
-
     @BeforeEach
     void setUp() {
         opponent = new Player("Locutus", new Necromancer());
@@ -61,5 +59,21 @@ class SpecialSkillTest {
 
         int opponentExpectedHp = 30;
         assertEquals(opponentExpectedHp, opponent.getHp());
+    }
+
+    @Test
+    void useDrainShouldDecreaseOpponentHpAndIncreaseAttackerHp() {
+        Player attacker = new Player("", new Necromancer());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
+        opponent.setHp(50);
+        attacker.setHp(50);
+
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useDrain(skill);
+
+        int opponentExpectedHp = 40;
+        int attackerExpectedHp = 55;
+        assertEquals(opponentExpectedHp, opponent.getHp());
+        assertEquals(attackerExpectedHp, attacker.getHp());
     }
 }

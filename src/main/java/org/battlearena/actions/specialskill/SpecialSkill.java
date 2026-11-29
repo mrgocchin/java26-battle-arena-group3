@@ -24,6 +24,7 @@ public class SpecialSkill implements Actionable {
                 IO.println(useFirestorm(skill));
                 break;
             case DRAIN:
+                IO.println(useDrain(skill));
             default:
                 break;
         }
@@ -61,6 +62,21 @@ public class SpecialSkill implements Actionable {
     }
     private int calculateFirestormSelfDamage(SpecialSkillEnum skill) {
         return attacker.getHp() - skill.getInflictOnSelf();
+    }
+
+    public String useDrain(SpecialSkillEnum skill) {
+        opponent.setHp(calculateDrainDamage(skill));
+        attacker.setHp(calculateDrainHpGain(skill));
+
+        return SpecialSkillEnum.FIRESTORM.getFlavourText();
+    }
+
+    private int calculateDrainDamage(SpecialSkillEnum skill) {
+        return opponent.getHp() - skill.getInflictOnOpponent();
+    }
+
+    private int calculateDrainHpGain(SpecialSkillEnum skill) {
+        return attacker.getHp() + SpecialSkillEnum.DRAIN.getInflictOnSelf();
     }
 
     @Override
