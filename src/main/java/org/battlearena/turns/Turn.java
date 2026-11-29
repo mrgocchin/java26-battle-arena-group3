@@ -148,7 +148,7 @@ public class Turn {
             case "heal":
                 return new Heal(player);
             case "special":
-                return new SpecialSkill();
+                return new SpecialSkill(player, opponent);
             default:
                 throw new InvalidInputException("Sorry, we don't have such an action. Please type either of: Attack, Defend, Heal or Special");
         }
