@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SpecialSkillTest {
     Player opponent;
+
     @BeforeEach
     void setUp() {
         opponent = new Player("Locutus", new Necromancer());
