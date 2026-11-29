@@ -104,6 +104,8 @@ public class SpecialSkill implements Actionable {
         rawString = rawString.replace("{name}", attacker.getName());
         rawString = rawString.replace("{opponent}", opponent.getName());
         rawString = rawString.replace("{inflictOnOpponent}", Integer.toString(skill.getInflictOnOpponent()));
+        rawString = rawString.replace("{inflictOnSelf}", Integer.toString(skill.getInflictOnSelf()));
+        rawString = rawString.replace("{inflictWhenFailed}", Integer.toString(skill.getInflictWhenFailed()));
 
         return rawString;
     }
