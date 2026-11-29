@@ -2,6 +2,7 @@ package org.battlearena.actions.specialskill;
 
 import org.battlearena.characters.mage.Mage;
 import org.battlearena.characters.necromancer.Necromancer;
+import org.battlearena.characters.warrior.Warrior;
 import org.battlearena.player.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -9,29 +10,56 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SpecialSkillTest {
-    Player attacker;
     Player opponent;
     SpecialSkill specialSkill;
 
     @BeforeEach
     void setUp() {
-        attacker = new Player("Picard", new Mage());
         opponent = new Player("Locutus", new Necromancer());
-        specialSkill = new SpecialSkill(attacker, opponent);
     }
 
     @Test
     void useFirestormShouldDealDamageToBothPlayers() {
-        opponent.setHp(68);
+        Player attacker = new Player("Picard", new Mage());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
         attacker.setHp(73);
+        opponent.setHp(68);
 
-        SpecialSkillEnum skill = this.attacker.getPlayerCharacter().getSpecialSkill();
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
         specialSkill.useFirestorm(skill);
 
         int attackerExpectedHp = 70;
         int opponentExpectedHp = 50;
 
         assertEquals(attackerExpectedHp, attacker.getHp());
+        assertEquals(opponentExpectedHp, opponent.getHp());
+    }
+
+    @Test
+    void useBerserkShouldOnlyDealFullDamageIfBelowThreshold() {
+        Player attacker = new Player("Worf", new Warrior());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
+        opponent.setHp(35);
+        attacker.setHp(20);
+
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useBerserk(skill);
+
+        int opponentExpectedHp = 15;
+        assertEquals(opponentExpectedHp, opponent.getHp());
+    }
+
+    @Test
+    void useBerserkShouldDealMinorDamageIfAboveThreshold() {
+        Player attacker = new Player("B'Elanna", new Warrior());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
+        opponent.setHp(35);
+        attacker.setHp(80);
+
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useBerserk(skill);
+
+        int opponentExpectedHp = 30;
         assertEquals(opponentExpectedHp, opponent.getHp());
     }
 }

@@ -18,6 +18,7 @@ public class SpecialSkill implements Actionable {
 
         switch (skill) {
             case BERSERK:
+                IO.println(useBerserk(skill));
                 break;
             case FIRESTORM:
                 IO.println(useFirestorm(skill));
@@ -26,6 +27,26 @@ public class SpecialSkill implements Actionable {
             default:
                 break;
         }
+    }
+
+    public String useBerserk(SpecialSkillEnum skill) {
+        opponent.setHp(calculateBerserkDamage(skill));
+
+        return skill.getFlavourText();
+    }
+
+    private int calculateBerserkDamage(SpecialSkillEnum skill) {
+        int opponentHp = opponent.getHp();
+
+        if (berserkerIsBelowThreshold(attacker.getHp())) {
+            return opponentHp - skill.getInflictOnOpponent();
+        }
+
+        return opponentHp - skill.getInflictWhenFailed();
+    }
+
+    private boolean berserkerIsBelowThreshold(int attackerHp) {
+        return attackerHp < (attacker.getPlayerCharacter().getMaxHp() * SpecialSkillEnum.BERSERK_THRESHOLD_MULTIPLIER);
     }
 
     public String useFirestorm(SpecialSkillEnum skill) {

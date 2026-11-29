@@ -10,6 +10,8 @@ public enum SpecialSkillEnum {
     public final int inflictWhenFailed;
     public final int inflictOnSelf;
 
+    public static final double BERSERK_THRESHOLD_MULTIPLIER =  0.3;
+
     SpecialSkillEnum(String name, int inflictOnOpponent, int inflictWhenFailed, int inflictOnSelf) {
         this.name = name;
         this.inflictOnOpponent = inflictOnOpponent;
@@ -26,7 +28,7 @@ public enum SpecialSkillEnum {
     }
 
     public int getInflictWhenFailed() {
-        return inflictOnOpponent;
+        return inflictWhenFailed;
     }
 
     public int getInflictOnSelf() {
