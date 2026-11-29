@@ -17,9 +17,7 @@ public class Warrior extends Character {
                 MIN_HP,
                 MIN_ATTACK_DAMAGE,
                 MAX_ATTACK_DAMAGE,
-                SpecialSkillEnum.CHARGE
+                SpecialSkillEnum.BERSERK
         );
-
     }
-
 }
