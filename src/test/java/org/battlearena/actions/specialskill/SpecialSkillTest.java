@@ -63,7 +63,7 @@ class SpecialSkillTest {
 
     @Test
     void useDrainShouldDecreaseOpponentHpAndIncreaseAttackerHp() {
-        Player attacker = new Player("", new Necromancer());
+        Player attacker = new Player("Seven", new Necromancer());
         SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
         opponent.setHp(50);
         attacker.setHp(50);
@@ -75,5 +75,17 @@ class SpecialSkillTest {
         int attackerExpectedHp = 55;
         assertEquals(opponentExpectedHp, opponent.getHp());
         assertEquals(attackerExpectedHp, attacker.getHp());
+    }
+
+    @Test
+    void getActionSummaryIncludesActualValuesInsteadOfVariables() {
+        Player attacker = new Player("Worf", new Warrior());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useBerserk(skill);
+
+        String expected = "Worf goes berserk on Locutus and deals 20 damage. Locutus's HP: 95. Worf's HP: 100.";
+        String actual = specialSkill.getActionSummary();
+        assertEquals(expected, actual);
     }
 }
