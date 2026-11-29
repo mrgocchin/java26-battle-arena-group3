@@ -20,7 +20,7 @@ public class SpecialSkill implements Actionable {
             case BERSERK:
                 break;
             case FIRESTORM:
-                IO.println(useFirestorm());
+                IO.println(useFirestorm(skill));
                 break;
             case DRAIN:
             default:
@@ -28,13 +28,18 @@ public class SpecialSkill implements Actionable {
         }
     }
 
-    public String useFirestorm() {
-        int attackerHp = attacker.getHp();
-        int opponentHp = opponent.getHp();
-        opponent.setHp((opponentHp - SpecialSkillEnum.FIRESTORM.getInflictOnOpponent()));
-        attacker.setHp((attackerHp - SpecialSkillEnum.FIRESTORM.getInflictOnSelf()));
+    public String useFirestorm(SpecialSkillEnum skill) {
+        opponent.setHp(calculateFirestormDamage(skill));
+        attacker.setHp(calculateFirestormSelfDamage(skill));
 
-        return SpecialSkillEnum.FIRESTORM.getFailFlavourText();
+        return skill.getFlavourText();
+    }
+
+    private int calculateFirestormDamage(SpecialSkillEnum skill) {
+        return opponent.getHp() - skill.getInflictOnOpponent();
+    }
+    private int calculateFirestormSelfDamage(SpecialSkillEnum skill) {
+        return attacker.getHp() - skill.getInflictOnSelf();
     }
 
     @Override

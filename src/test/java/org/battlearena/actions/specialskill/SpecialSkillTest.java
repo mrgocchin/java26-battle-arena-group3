@@ -25,7 +25,8 @@ class SpecialSkillTest {
         opponent.setHp(68);
         attacker.setHp(73);
 
-        specialSkill.useFirestorm();
+        SpecialSkillEnum skill = this.attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useFirestorm(skill);
 
         int attackerExpectedHp = 70;
         int opponentExpectedHp = 50;
