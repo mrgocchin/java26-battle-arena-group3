@@ -92,6 +92,10 @@ public class Player {
         }
         actionCount++;
     }
+    
+    public void resetActionCount() {
+        actionCount = 0;
+    }
 
     public boolean hasRemainingActions() {
         return actionCount < ACTIONS_COUNT_MAX;

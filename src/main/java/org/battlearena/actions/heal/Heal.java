@@ -24,7 +24,7 @@ public class Heal implements Actionable {
 
     public void applyHealing() {
         int currentHp = healingPlayer.getHp();
-        int healAmount = calculateHealAmount();
+        healAmount = calculateHealAmount();
         int newHp = currentHp + healAmount;
         if (newHp > healingPlayer.getPlayerCharacter().getMaxHp()) {
             newHp = healingPlayer.getPlayerCharacter().getMaxHp();
