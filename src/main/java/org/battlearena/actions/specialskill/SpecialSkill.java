@@ -33,8 +33,8 @@ public class SpecialSkill implements Actionable {
     }
 
     public void useBerserk(SpecialSkillEnum skill) {
-        int damage = calculateBerserkDamage(skill);
-        opponent.setHp(damage);
+        int damage = getBerserkDamage(skill);
+        opponent.setHp(opponent.getHp() - damage);
 
         if (damage == skill.getInflictWhenFailed()) {
             actionSummary = skill.getFailFlavourText();
@@ -45,14 +45,12 @@ public class SpecialSkill implements Actionable {
         actionSummary = skill.getFlavourText();
     }
 
-    private int calculateBerserkDamage(SpecialSkillEnum skill) {
-        int opponentHp = opponent.getHp();
-
+    private int getBerserkDamage(SpecialSkillEnum skill) {
         if (berserkerIsBelowThreshold(attacker.getHp())) {
-            return opponentHp - skill.getInflictOnOpponent();
+            return skill.getInflictOnOpponent();
         }
 
-        return opponentHp - skill.getInflictWhenFailed();
+        return skill.getInflictWhenFailed();
     }
 
     private boolean berserkerIsBelowThreshold(int attackerHp) {
@@ -60,33 +58,17 @@ public class SpecialSkill implements Actionable {
     }
 
     public void useFirestorm(SpecialSkillEnum skill) {
-        opponent.setHp(calculateFirestormDamage(skill));
-        attacker.setHp(calculateFirestormSelfDamage(skill));
+        opponent.setHp(opponent.getHp() - skill.getInflictOnOpponent());
+        attacker.setHp(attacker.getHp() - skill.getInflictOnSelf());
 
         actionSummary = skill.getFlavourText();
-    }
-
-    private int calculateFirestormDamage(SpecialSkillEnum skill) {
-        return opponent.getHp() - skill.getInflictOnOpponent();
-    }
-
-    private int calculateFirestormSelfDamage(SpecialSkillEnum skill) {
-        return attacker.getHp() - skill.getInflictOnSelf();
     }
 
     public void useDrain(SpecialSkillEnum skill) {
-        opponent.setHp(calculateDrainDamage(skill));
-        attacker.setHp(calculateDrainHpGain(skill));
+        opponent.setHp(opponent.getHp() - skill.getInflictOnOpponent());
+        attacker.setHp(attacker.getHp() + skill.getInflictOnSelf());
 
         actionSummary = skill.getFlavourText();
-    }
-
-    private int calculateDrainDamage(SpecialSkillEnum skill) {
-        return opponent.getHp() - skill.getInflictOnOpponent();
-    }
-
-    private int calculateDrainHpGain(SpecialSkillEnum skill) {
-        return attacker.getHp() + skill.getInflictOnSelf();
     }
 
     @Override
