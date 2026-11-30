@@ -32,7 +32,9 @@ public class CharacterCreator {
     }
 
     private Player getComputerPlayer() {
-        return new Player("Computer player", getComputerPlayerCharacter());
+        Character computerCharacter = getComputerPlayerCharacter();
+        System.out.println("The computer got the character: " + computerCharacter.getClass().getSimpleName());
+        return new Player("Computer player", computerCharacter);
     }
 
     private Character getComputerPlayerCharacter() {
@@ -58,7 +60,6 @@ public class CharacterCreator {
                     if (chosenCharacter.trim().equalsIgnoreCase(c.getClass().getSimpleName())) {
                         System.out.println("You have chosen the character " + c.getClass().getSimpleName() + " and your name is: " + name);
                         selectedCharacter = c;
-                        System.out.println("The computer got the character: " + selectedCharacter.getClass().getSimpleName());
                         break;
                     }
                 }

@@ -27,13 +27,12 @@ class TurnTest {
 
     @Test
     void decreasingRoundsRemainingShouldDecreaseIfNotZero() {
-        assertEquals(2, turn.getRoundsRemaining());
+        assertFalse(turn.isOutOfRounds());
 
         turn.decreaseRounds();
         turn.decreaseRounds();
-        turn.decreaseRounds();
 
-        assertEquals(0, turn.getRoundsRemaining());
+        assertTrue(turn.isOutOfRounds());
     }
 
     @Test
@@ -70,7 +69,7 @@ class TurnTest {
         });
     }
 
-    @Test
+    /*@Test
     void turnActionsThrowsExceptionIfPlayerAlreadyUsedUpTheirActions() {
         Player player = turn.getFirstPlayer();
 
@@ -82,7 +81,7 @@ class TurnTest {
         assertThrows(ExceededActionException.class, () -> {
            turn.turnActions(player, turn.getSecondPlayer());
         });
-    }
+    }*/
 
     @Test
     void randomiseActionShouldNotReturnAttackIfHasAttackedThisTurnIsTrue(){

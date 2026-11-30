@@ -55,11 +55,10 @@ class ResultsTest {
         boolean bothPlayerLoser = false;
         humanPlayer.setHp(0);
         computerPlayer.setHp(0);
-        //System.out.println(results.assignWinner(characterCreator.getPlayers()));
+        System.out.println(results.assignWinner(characterCreator.getPlayers()));
         if (humanPlayer.getPlayerStatus() == PlayerStatus.LOSER && computerPlayer.getPlayerStatus() == PlayerStatus.LOSER){
             bothPlayerLoser = true;
         }
-
         assertTrue(bothPlayerLoser);
     }
 }

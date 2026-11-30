@@ -49,11 +49,6 @@ public class Turn {
         return secondPlayer;
     }
 
-    /*public int getRoundsRemaining() {
-        return roundsRemaining;
-    }*/
-
-
     public List<Actionable> getPerformedActions() {
         return performedActions;
     }
@@ -62,23 +57,21 @@ public class Turn {
         performedActions.add(action);
     }
 
-    /*public void decreaseRounds() {
-        if (roundsRemaining == 0) {
-            return;
-        }
-        roundsRemaining--;
-    }*/
-   public void decreaseRounds(){
+    public void decreaseRounds(){
         if(currentRound == TurnType.FIRST_ROUND){
             currentRound = TurnType.LAST_ROUND;
         }else if(currentRound == TurnType.LAST_ROUND){
             currentRound = TurnType.OUT_OF_ROUNDS;
         }
-   }
+    }
+
+    public boolean isOutOfRounds() {
+        return currentRound.isOutOfRounds();
+    }
 
     public void play() {
         //for (int i = 0; i <= getRoundsRemaining(); i++) {
-        while(!currentRound.isOutOfRounds()){
+        while(!isOutOfRounds()){
             try {
                 turnActions(firstPlayer, secondPlayer);
                 turnActions(secondPlayer, firstPlayer);
@@ -88,6 +81,8 @@ public class Turn {
                 System.out.println(e.getMessage());
             }
         }
+        firstPlayer.resetActionCount();
+        secondPlayer.resetActionCount();
     }
 
     protected void turnActions(Player player, Player opponent) throws ExceededActionException {
@@ -103,7 +98,8 @@ public class Turn {
         }
 
         if (!player.hasRemainingActions()) {
-            throw new ExceededActionException("Player " + player.getName() + " has already used up their actions this turn");
+            return;
+            //throw new ExceededActionException("Player " + player.getName() + " has already used up their actions this turn");
         }
 
         Actionable action = null;
