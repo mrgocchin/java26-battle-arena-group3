@@ -1,26 +1,20 @@
 package org.battlearena.actions.specialskill;
 
 public enum SpecialSkillEnum {
-    BERSERK("Berserk", 20,  5, 0),
-    FIRESTORM("Firestorm", 18, 0, 3),
-    DRAIN("Vampiric drain", 10, 0, 5);
+    BERSERK(20,  5, 0),
+    FIRESTORM(18, 0, 3),
+    DRAIN(10, 0, 5);
 
-    public final String name;
     public final int inflictOnOpponent;
     public final int inflictWhenFailed;
     public final int inflictOnSelf;
 
     public static final double BERSERK_THRESHOLD_MULTIPLIER =  0.3;
 
-    SpecialSkillEnum(String name, int inflictOnOpponent, int inflictWhenFailed, int inflictOnSelf) {
-        this.name = name;
+    SpecialSkillEnum(int inflictOnOpponent, int inflictWhenFailed, int inflictOnSelf) {
         this.inflictOnOpponent = inflictOnOpponent;
         this.inflictWhenFailed = inflictWhenFailed;
         this.inflictOnSelf = inflictOnSelf;
-    }
-
-    public String getName() {
-        return name;
     }
 
     public int getInflictOnOpponent() {

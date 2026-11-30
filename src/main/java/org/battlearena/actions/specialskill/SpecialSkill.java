@@ -78,7 +78,7 @@ public class SpecialSkill implements Actionable {
         opponent.setHp(calculateDrainDamage(skill));
         attacker.setHp(calculateDrainHpGain(skill));
 
-        actionSummary = SpecialSkillEnum.FIRESTORM.getFlavourText();
+        actionSummary = skill.getFlavourText();
     }
 
     private int calculateDrainDamage(SpecialSkillEnum skill) {
@@ -86,7 +86,7 @@ public class SpecialSkill implements Actionable {
     }
 
     private int calculateDrainHpGain(SpecialSkillEnum skill) {
-        return attacker.getHp() + SpecialSkillEnum.DRAIN.getInflictOnSelf();
+        return attacker.getHp() + skill.getInflictOnSelf();
     }
 
     @Override
