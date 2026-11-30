@@ -2,6 +2,8 @@ package org.battlearena.characters;
 
 import org.battlearena.actions.specialskill.SpecialSkillEnum;
 
+import java.util.EnumSet;
+
 public class Warrior extends Character {
     private static final String NAME = "Warrior";
     private static final int MAX_HP = 100;
