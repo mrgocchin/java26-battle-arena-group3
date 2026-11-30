@@ -40,4 +40,11 @@ public class MatchHistory {
 
         return historyLine.toString();
     }
+
+    public void showMatchHistory(List<String> history) {
+        for (int i = 0; i < history.size(); i++) {
+            System.out.print(i + ". ");
+            System.out.println(history.get(i));
+        }
+    }
 }
