@@ -6,9 +6,7 @@ import org.battlearena.characters.mage.Mage;
 import org.battlearena.characters.necromancer.Necromancer;
 import org.battlearena.characters.warrior.Warrior;
 
-import java.util.ArrayList;
-import java.util.Random;
-import java.util.Scanner;
+import java.util.*;
 
 public class CharacterCreator {
 
@@ -34,7 +32,20 @@ public class CharacterCreator {
     private Player getComputerPlayer() {
         Character computerCharacter = getComputerPlayerCharacter();
         System.out.println("The computer got the character: " + computerCharacter.getClass().getSimpleName());
-        return new Player("Computer player", computerCharacter);
+        return new Player(randomisedComputerName(), computerCharacter);
+    }
+
+    private String randomisedComputerName() {
+        List<String> names = new ArrayList<>();
+        names.add("HAL 9000");
+        names.add("Hex");
+        names.add("Skynet");
+        names.add("J.A.R.V.I.S.");
+        names.add("V'ger");
+
+        Collections.shuffle(names);
+
+        return names.getFirst();
     }
 
     private Character getComputerPlayerCharacter() {
