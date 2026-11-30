@@ -1,7 +1,6 @@
 package org.battlearena.turns;
 
-import org.battlearena.Game;
-import org.battlearena.characters.mage.Mage;
+import org.battlearena.characters.Mage;
 import org.battlearena.player.CharacterCreator;
 import org.battlearena.player.Player;
 import org.battlearena.player.PlayerStatus;
@@ -9,7 +8,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.*;

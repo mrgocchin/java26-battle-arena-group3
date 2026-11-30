@@ -1,6 +1,7 @@
 package org.battlearena.actions.heal;
 
-import org.battlearena.characters.warrior.Warrior;
+import org.battlearena.actions.Heal;
+import org.battlearena.characters.Warrior;
 import org.battlearena.player.Player;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

@@ -2,9 +2,9 @@ package org.battlearena.player;
 
 import org.battlearena.Prompter;
 import org.battlearena.characters.Character;
-import org.battlearena.characters.mage.Mage;
-import org.battlearena.characters.necromancer.Necromancer;
-import org.battlearena.characters.warrior.Warrior;
+import org.battlearena.characters.Mage;
+import org.battlearena.characters.Necromancer;
+import org.battlearena.characters.Warrior;
 
 import java.util.ArrayList;
 import java.util.Random;

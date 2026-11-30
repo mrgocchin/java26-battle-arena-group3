@@ -1,9 +1,9 @@
 package org.battlearena.turns;
 
 import org.battlearena.Prompter;
-import org.battlearena.actions.attack.Attack;
-import org.battlearena.actions.defend.Defend;
-import org.battlearena.actions.heal.Heal;
+import org.battlearena.actions.Attack;
+import org.battlearena.actions.Defend;
+import org.battlearena.actions.Heal;
 import org.battlearena.actions.specialskill.SpecialSkill;
 import org.battlearena.exceptions.ExceededActionException;
 import org.battlearena.exceptions.InvalidInputException;

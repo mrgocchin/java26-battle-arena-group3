@@ -1,6 +1,6 @@
 package org.battlearena.player;
 
-import org.battlearena.characters.mage.Mage;
+import org.battlearena.characters.Mage;
 import org.battlearena.exceptions.ExceededActionException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
