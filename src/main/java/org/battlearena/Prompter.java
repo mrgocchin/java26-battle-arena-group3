@@ -18,6 +18,7 @@ public final class Prompter {
     public static void promptQuitGame() {
         String response = scanner.nextLine();
         if (response.trim().equalsIgnoreCase("Y")) {
+            System.out.println("Thank you for playing! Bye!");
             System.exit(0);
         }
     }
