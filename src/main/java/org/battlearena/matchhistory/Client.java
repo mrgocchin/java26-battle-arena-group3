@@ -1,4 +1,4 @@
-package org.battlearena.server_client;
+package org.battlearena.matchhistory;
 
 import java.net.*;
 import java.nio.charset.StandardCharsets;
@@ -6,13 +6,13 @@ import java.io.*;
 import java.util.List;
 import java.util.ArrayList;
 
-public class GameClient {
+public class Client {
 
     private Socket socket;
     private PrintWriter socketWriter;
     private BufferedReader socketReader;
 
-    public GameClient() {
+    public Client() {
         this.socket = null;
         this.socketWriter = null;
         this.socketReader = null;

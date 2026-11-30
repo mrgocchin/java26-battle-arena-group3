@@ -1,6 +1,4 @@
-package org.battlearena.server_client;
-
-import org.battlearena.matchhistory.FileHandler;
+package org.battlearena.matchhistory;
 
 import java.io.*;
 import java.net.ServerSocket;
@@ -8,7 +6,7 @@ import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-public class GameServer {
+public class Server {
     public static void main(String[] args) {
         try (ServerSocket server = new ServerSocket(5000)) {
             System.out.println("Server starts on port 5000");
