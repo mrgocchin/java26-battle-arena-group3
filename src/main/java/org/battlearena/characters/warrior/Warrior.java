@@ -3,8 +3,6 @@ package org.battlearena.characters.warrior;
 import org.battlearena.actions.specialskill.SpecialSkillEnum;
 import org.battlearena.characters.Character;
 
-import java.util.EnumSet;
-
 public class Warrior extends Character {
     private static final String NAME = "Warrior";
     private static final int MAX_HP = 100;
@@ -19,8 +17,7 @@ public class Warrior extends Character {
                 MIN_HP,
                 MIN_ATTACK_DAMAGE,
                 MAX_ATTACK_DAMAGE,
-                EnumSet.of(SpecialSkillEnum.ADRENALINE, SpecialSkillEnum.SHIELD_BASH));
-
+                SpecialSkillEnum.BERSERK
+        );
     }
-
 }
