@@ -1,6 +1,5 @@
-package org.battlearena.actions.defend;
+package org.battlearena.actions;
 
-import org.battlearena.actions.Actionable;
 import org.battlearena.player.Player;
 
 public class Defend implements Actionable {

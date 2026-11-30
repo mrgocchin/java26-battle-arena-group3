@@ -1,9 +1,9 @@
 package org.battlearena.turns;
 
 import org.battlearena.actions.Actionable;
-import org.battlearena.actions.attack.Attack;
-import org.battlearena.characters.necromancer.Necromancer;
-import org.battlearena.characters.warrior.Warrior;
+import org.battlearena.actions.Attack;
+import org.battlearena.characters.Necromancer;
+import org.battlearena.characters.Warrior;
 import org.battlearena.exceptions.ExceededActionException;
 import org.battlearena.exceptions.InvalidInputException;
 import org.battlearena.player.Player;

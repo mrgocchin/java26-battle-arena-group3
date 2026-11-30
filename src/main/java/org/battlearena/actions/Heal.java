@@ -1,6 +1,5 @@
-package org.battlearena.actions.heal;
+package org.battlearena.actions;
 
-import org.battlearena.actions.Actionable;
 import org.battlearena.player.Player;
 
 public class Heal implements Actionable {
