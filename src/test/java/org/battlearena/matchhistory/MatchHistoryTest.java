@@ -29,7 +29,7 @@ class MatchHistoryTest {
     }
 
     @Test
-    void buildHistoryStringThatIncludesAWinner() {
+    void buildMatchSummaryThatIncludesAWinner() {
         new Turn();
         new Turn();
 
@@ -38,7 +38,7 @@ class MatchHistoryTest {
         players.add(player);
         players.add(computer);
 
-        String actual = matchHistory.buildHistoryString(players);
+        String actual = matchHistory.buildMatchSummary(players);
         assertTrue(actual.contains("Player: Picard, Warrior"));
         assertTrue(actual.contains("Computer: Locutus, Necromancer"));
         assertTrue(actual.contains("Winner: Picard"));
@@ -46,7 +46,7 @@ class MatchHistoryTest {
     }
 
     @Test
-    void buildHistoryStringWithoutAWinner() {
+    void buildMatchSummaryWithoutAWinner() {
         new Turn();
         new Turn();
 
@@ -54,7 +54,7 @@ class MatchHistoryTest {
         players.add(player);
         players.add(computer);
 
-        String actual = matchHistory.buildHistoryString(players);
+        String actual = matchHistory.buildMatchSummary(players);
         assertTrue(actual.contains("Player: Picard, Warrior"));
         assertTrue(actual.contains("Computer: Locutus, Necromancer"));
         assertTrue(actual.contains("No one won!"));
