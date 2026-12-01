@@ -35,6 +35,23 @@ class SpecialSkillTest {
     }
 
     @Test
+    void useFirestormShouldNotDealDamageBelowMinHpOnEitherPlayer() {
+        Player attacker = new Player("Picard", new Mage());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
+        attacker.setHp(1);
+        opponent.setHp(10);
+
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useFirestorm(skill);
+
+        int attackerExpectedHp = 0;
+        int opponentExpectedHp = 0;
+
+        assertEquals(attackerExpectedHp, attacker.getHp());
+        assertEquals(opponentExpectedHp, opponent.getHp());
+    }
+
+    @Test
     void useBerserkShouldOnlyDealFullDamageIfBelowThreshold() {
         Player attacker = new Player("Worf", new Warrior());
         SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);

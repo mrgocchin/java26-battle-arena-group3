@@ -34,7 +34,7 @@ public class SpecialSkill implements Actionable {
 
     public void useBerserk(SpecialSkillEnum skill) {
         int damage = getBerserkDamage(skill);
-        applyOnOpponent(damage);
+        applyDamage(opponent, damage);
 
         if (damage == skill.getInflictWhenFailed()) {
             actionSummary = skill.getFailFlavourText();
@@ -53,13 +53,13 @@ public class SpecialSkill implements Actionable {
         return skill.getInflictWhenFailed();
     }
 
-    private void applyOnOpponent(int damage) {
-        int newHp = opponent.getHp() - damage;
-        if (newHp < opponent.getPlayerCharacter().getMinHp()) {
-            newHp = opponent.getPlayerCharacter().getMinHp();
+    private void applyDamage(Player player, int damage) {
+        int newHp = player.getHp() - damage;
+        if (newHp < player.getPlayerCharacter().getMinHp()) {
+            newHp = player.getPlayerCharacter().getMinHp();
         }
 
-        opponent.setHp(newHp);
+        player.setHp(newHp);
     }
 
     private boolean berserkerIsBelowThreshold(int attackerHp) {
@@ -67,8 +67,8 @@ public class SpecialSkill implements Actionable {
     }
 
     public void useFirestorm(SpecialSkillEnum skill) {
-        opponent.setHp(opponent.getHp() - skill.getInflictOnOpponent());
-        attacker.setHp(attacker.getHp() - skill.getInflictOnSelf());
+        applyDamage(opponent, skill.getInflictOnOpponent());
+        applyDamage(attacker, skill.getInflictOnSelf());
 
         actionSummary = skill.getFlavourText();
     }
