@@ -48,10 +48,6 @@ public class Turn {
         return secondPlayer;
     }
 
-    public List<Actionable> getPerformedActions() {
-        return performedActions;
-    }
-
     public void addPerformedAction(Actionable action) {
         performedActions.add(action);
     }
@@ -96,7 +92,9 @@ public class Turn {
         Actionable action = null;
         while (action == null) {
             if (currentRound == TurnType.LAST_ROUND && !player.hasAttackedThisTurn()) {
-                System.out.println("Player " + player.getName() + " has not yet attacked in this turn, thus this is the only available action now.");
+                if (player.isHumanPlayer()) {
+                    System.out.println("Player " + player.getName() + " has not yet attacked in this turn, thus this is the only available action now.");
+                }
                 action = new Attack(player, opponent);
             }else{
                 try {

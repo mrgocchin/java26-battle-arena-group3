@@ -1,7 +1,5 @@
-package org.battlearena.actions.defend;
+package org.battlearena.actions;
 
-import org.battlearena.actions.Actionable;
-import org.battlearena.actions.Defend;
 import org.battlearena.characters.Mage;
 import org.battlearena.characters.Warrior;
 import org.battlearena.player.Player;

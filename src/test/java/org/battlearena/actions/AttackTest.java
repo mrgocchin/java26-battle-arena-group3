@@ -1,10 +1,8 @@
-package org.battlearena.actions.attack;
+package org.battlearena.actions;
 
-import org.battlearena.actions.Attack;
 import org.battlearena.characters.Mage;
 import org.battlearena.characters.Necromancer;
 import org.battlearena.player.Player;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
