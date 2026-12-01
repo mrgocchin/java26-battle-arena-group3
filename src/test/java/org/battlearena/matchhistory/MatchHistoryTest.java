@@ -1,7 +1,7 @@
 package org.battlearena.matchhistory;
 
-import org.battlearena.characters.necromancer.Necromancer;
-import org.battlearena.characters.warrior.Warrior;
+import org.battlearena.characters.Necromancer;
+import org.battlearena.characters.Warrior;
 import org.battlearena.player.Player;
 import org.battlearena.player.PlayerStatus;
 import org.battlearena.turns.Turn;
