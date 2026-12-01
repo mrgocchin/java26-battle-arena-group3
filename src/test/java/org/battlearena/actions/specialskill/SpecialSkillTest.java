@@ -1,8 +1,8 @@
 package org.battlearena.actions.specialskill;
 
-import org.battlearena.characters.mage.Mage;
-import org.battlearena.characters.necromancer.Necromancer;
-import org.battlearena.characters.warrior.Warrior;
+import org.battlearena.characters.Mage;
+import org.battlearena.characters.Necromancer;
+import org.battlearena.characters.Warrior;
 import org.battlearena.player.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

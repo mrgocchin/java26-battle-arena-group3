@@ -1,6 +1,5 @@
 package org.battlearena.player;
 
-import org.battlearena.actions.effects.SpecialEffect;
 import org.battlearena.characters.Character;
 import org.battlearena.exceptions.ExceededActionException;
 
@@ -18,8 +17,6 @@ public class Player {
     private boolean isHumanPlayer = false;
     private int actionCount = 0;
     //playerStatus enum instead of isAlive, so only one status at the time is possible.
-
-    private Map<String, SpecialEffect> effects = new HashMap<>();
 
     public Player(String name, Character playerCharacter) {
         this.name = name;
@@ -105,17 +102,11 @@ public class Player {
         return actionCount;
     }
 
-    public Map<String, SpecialEffect> getEffects() {
-        return this.effects;
-    }
-
     public String displayPlayerStatusInfo() {
         String playerStatusInfo = "The "
                 + (this.getPlayerCharacter().getClass().getSimpleName())+
                 " played by " + this.getName() +
                 " has " + this.getHp() + "HP.";
-
-                //" HP remaining and has the following effects: " +
 
         return playerStatusInfo;
     }
