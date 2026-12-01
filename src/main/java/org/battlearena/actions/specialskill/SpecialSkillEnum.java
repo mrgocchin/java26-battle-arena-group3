@@ -32,25 +32,25 @@ public enum SpecialSkillEnum {
     public String getFlavourText() {
         switch (this) {
             case BERSERK:
-                return "{name} goes berserk on {opponent} and deals {inflictOnOpponent} damage.";
+                return "{name} goes berserk on {opponent} and deals {inflictOnOpponent} damage";
             case FIRESTORM:
-                return "{name} casts Firestorm and deals {inflictOnOpponent} damage. Unfortunately, {name} is caught by the edge of it and takes {inflictOnSelf} damage.";
+                return "{name} casts Firestorm and deals {inflictOnOpponent} damage. Unfortunately, {name} is caught by the edge of it and takes {inflictOnSelf} damage";
             case DRAIN:
-                return "{name} drains {opponent} of {inflictOnOpponent} HP and gains {inflictOnSelf} HP";
+                return "{name} drains {opponent} of {inflictOnOpponent}hp and gains {inflictOnSelf}hp";
             default:
-                return "Nothing happened.";
+                return "Nothing happened";
         }
     }
 
     public String getFailFlavourText() {
         switch (this) {
             case BERSERK:
-                return "{name} rushes at {opponent} in a blind rage, but only manages a shallow cut as {opponent} evades. {opponent} takes {inflictWhenFailed} damage.";
+                return "{name} rushes at {opponent} in a blind rage, but only manages a shallow cut as {opponent} evades. {opponent} takes {inflictWhenFailed} damage";
             case FIRESTORM:
             case DRAIN:
-                return "The spell has no effect.";
+                return "The spell has no effect";
             default:
-                return "Nothing happened.";
+                return "Nothing happened";
         }
     }
 }

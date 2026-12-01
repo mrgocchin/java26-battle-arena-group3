@@ -50,13 +50,7 @@ public class Attack implements Actionable {
 
     @Override
     public String getActionSummary() {
-        String attackSummary = "The " + attacker.getPlayerCharacter().getName() +
-                " played by " + attacker.getName() +
-                " inflicted a damage of: " + damage +
-                "Hp against the " + opponent.getPlayerCharacter().getClass().getSimpleName() +
-                " played by " + opponent.getName() +
-                ", which now stand with: " + opponent.getHp() + "Hp";
-        return attackSummary;
+        return attacker.getName() + " attacks " + opponent.getName() + " and inflicts a damage of: " + damage + "hp";
     }
 
     public int getDamage() {

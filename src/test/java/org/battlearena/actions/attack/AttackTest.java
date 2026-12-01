@@ -24,16 +24,10 @@ class AttackTest {
 
     }
 
-    @AfterEach
-    void tearDown() {
-    }
-
-
     @Test
     void calculateDamageShouldReturnDamageBetween3and12() {
         for (int i = 0; i < 1000; i++) {
             int damage = attackActionTest.calculateDamage();
-            //System.out.println(attackActionTest.getDamage());
             assertTrue(damage >= 3 && damage <= 12, "damage was actually" + damage);
         }
     }
@@ -42,10 +36,8 @@ class AttackTest {
     void applyDamageShouldNotReduceHpIfOpponentIsDefending() {
         attackActionTest.setDamage(12);
         opponentTest.setHp(50);
-        //System.out.println("damage before defending: " + attackActionTest.getDamage());
         opponentTest.setDefending();
         attackActionTest.applyDamage();
-        //System.out.println("damage after defending: " + attackActionTest.getDamage());
         assertEquals(50, opponentTest.getHp());
     }
 
@@ -71,11 +63,7 @@ class AttackTest {
         opponentTest.setHp(90);
         attackActionTest.setDamage(damageTest);
         String summaryOfTheAttackAction = attackActionTest.getActionSummary();
-        String expectedSummary = "The Mage played by testAttacker inflicted a damage of:" +
-                " 10Hp against the Necromancer played by testOpponent," +
-                " which now stand with: 90Hp";
-        //System.out.println("produced: " + summaryOfTheAttackAction);
-        //System.out.println("expected: " + expectedSummary);
+        String expectedSummary = "testAttacker attacks testOpponent and inflicts a damage of: 10hp";
         assertEquals(expectedSummary, summaryOfTheAttackAction);
 
     }

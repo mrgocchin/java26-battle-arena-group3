@@ -33,11 +33,7 @@ public class Heal implements Actionable {
 
     @Override
     public String getActionSummary() {
-        String summaryOfHealing = "The " + healingPlayer.getPlayerCharacter().getName() +
-                " played by " + healingPlayer.getName() +
-                " has healed for: " + healAmount +
-                "HP, and now stand with: " + healingPlayer.getHp() + "Hp";
-        return summaryOfHealing;
+        return healingPlayer.getName() + " uses a healing potion and gains " + healAmount + "hp";
     }
 
     public int getHealAmount() {
