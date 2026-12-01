@@ -48,9 +48,6 @@ public class Turn {
         return secondPlayer;
     }
 
-    public List<Actionable> getPerformedActions() {
-        return performedActions;
-    }
 
     public void addPerformedAction(Actionable action) {
         performedActions.add(action);
