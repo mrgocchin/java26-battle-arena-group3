@@ -26,9 +26,20 @@ public class Game {
     }
 
     public void run() {
+        displayIntro();
+
         this.players = characterCreator.getPlayers();
 
         playGame();
+    }
+
+    private void displayIntro() {
+        System.out.println("<====I=O   Welcome to Battle Arena   O=I====>");
+        System.out.println();
+
+        System.out.println("> You step into a large arena. The crowd cheers and calls for blood.");
+        System.out.println("> You know there are only two ways to leave this place; dead or alive ...");
+        System.out.println();
     }
 
     private void playGame() {
@@ -38,7 +49,8 @@ public class Game {
 
         System.out.println(results.assignWinner(players));
         MatchHistory matchHistory = new MatchHistory();
-        System.out.println("Results from all matches:");
+        System.out.println("\nResults from all matches:");
+
         try {
             matchHistory.showMatchHistory(sendAndRetrieveMatchHistory(matchHistory));
         }catch (Exception e){
@@ -66,7 +78,11 @@ public class Game {
         turn.setFirstPlayer(firstPlayer);
         turn.setSecondPlayer(secondPlayer);
         turn.play();
+        System.out.println();
+        System.out.println("***************************************");
         System.out.println("Turn " + Turn.getTurnCount() + " has ended");
+        System.out.println("***************************************");
+        System.out.println();
     }
 
     private boolean isGameOver() {
