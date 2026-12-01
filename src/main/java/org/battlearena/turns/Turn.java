@@ -69,6 +69,7 @@ public class Turn {
     }
 
     public void play() {
+        System.out.println(firstPlayer.getName() + " starts.");
         while (!isOutOfRounds()) {
             try {
                 turnActions(firstPlayer, secondPlayer);

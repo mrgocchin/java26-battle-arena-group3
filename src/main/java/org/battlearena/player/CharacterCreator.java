@@ -64,7 +64,7 @@ public class CharacterCreator {
         String name = scanner.nextLine();
         Character selectedCharacter = null;
         while (selectedCharacter == null) {
-            System.out.print("Your choice of character? (Warrior/ Mage / Necromancer): ");
+            System.out.print("Your choice of character? (Warrior / Mage / Necromancer): ");
             if (scanner.hasNextLine()) {
                 String chosenCharacter = scanner.nextLine();
                 for (Character c : availableCharacters) {

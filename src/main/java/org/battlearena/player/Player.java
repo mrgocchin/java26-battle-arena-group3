@@ -57,13 +57,21 @@ public class Player {
     }
 
     public String winnerMessage() {
-        return "Congratulations! " + this.name + " has won the game!" + "\nThe " + this.playerCharacter.getClass().getSimpleName() + " survived the battle!\n";
-    }
-    public String gameOverMessage() {
-        return "Game Over! " + this.name + " has lost the game!" + "\nThe " + this.playerCharacter.getClass().getSimpleName() + " did not survive the battle!\n";
+        return """
+                You won!
+                
+                You stand over the dead body of your opponent. You're still high on adrenaline, breathing fast.
+                You can hardly believe it's over, and that you live to see another day, another battle ...""";
     }
 
-    public Character getPlayerCharacter(){
+    public String gameOverMessage() {
+        return """
+                You lost!
+                
+                Birds are already flocking around your dead body, which is still warm. Better fortune next time!""";
+    }
+
+    public Character getPlayerCharacter() {
         return this.playerCharacter;
     }
 
@@ -89,7 +97,7 @@ public class Player {
         }
         actionCount++;
     }
-    
+
     public void resetActionCount() {
         actionCount = 0;
     }
@@ -104,7 +112,7 @@ public class Player {
 
     public String displayPlayerStatusInfo() {
         String playerStatusInfo = "The "
-                + (this.getPlayerCharacter().getClass().getSimpleName())+
+                + (this.getPlayerCharacter().getClass().getSimpleName()) +
                 " played by " + this.getName() +
                 " has " + this.getHp() + "HP.";
 
