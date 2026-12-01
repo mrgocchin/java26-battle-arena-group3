@@ -110,12 +110,4 @@ public class Player {
         return actionCount;
     }
 
-    public String displayPlayerStatusInfo() {
-        String playerStatusInfo = "The "
-                + (this.getPlayerCharacter().getClass().getSimpleName()) +
-                " played by " + this.getName() +
-                " has " + this.getHp() + "HP.";
-
-        return playerStatusInfo;
-    }
 }
