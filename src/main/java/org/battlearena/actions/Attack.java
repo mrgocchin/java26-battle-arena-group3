@@ -1,6 +1,5 @@
-package org.battlearena.actions.attack;
+package org.battlearena.actions;
 
-import org.battlearena.actions.Actionable;
 import org.battlearena.characters.Character;
 import org.battlearena.player.Player;
 

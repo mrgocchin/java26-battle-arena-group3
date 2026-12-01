@@ -1,6 +1,6 @@
 package org.battlearena;
 
-import org.battlearena.characters.mage.Mage;
+import org.battlearena.characters.Mage;
 import org.battlearena.player.Player;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

@@ -1,8 +1,9 @@
 package org.battlearena.actions.defend;
 
 import org.battlearena.actions.Actionable;
-import org.battlearena.characters.mage.Mage;
-import org.battlearena.characters.warrior.Warrior;
+import org.battlearena.actions.Defend;
+import org.battlearena.characters.Mage;
+import org.battlearena.characters.Warrior;
 import org.battlearena.player.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
