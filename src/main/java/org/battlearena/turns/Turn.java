@@ -99,29 +99,28 @@ public class Turn {
 
         if (!player.hasRemainingActions()) {
             return;
-            //throw new ExceededActionException("Player " + player.getName() + " has already used up their actions this turn");
         }
 
         Actionable action = null;
         while (action == null) {
-            //if(roundsRemaining == 1 && !player.hasAttackedThisTurn()){
             if(currentRound == TurnType.LAST_ROUND && !player.hasAttackedThisTurn()){
                 System.out.println("Player " + player.getName() + " has not yet attacked in this turn, thus this is the only available action now.");
                 action = new Attack(player, opponent);
-            } //add an else here
-            try {
-                String input;
-                if (player.isHumanPlayer()) {
-                    input = Prompter.promptForAction(player.hasAttackedThisTurn());
-                } else {
-                    input= randomiseAction(player.hasAttackedThisTurn());
+            } else {
+                try {
+                    String input;
+                    if (player.isHumanPlayer()) {
+                        input = Prompter.promptForAction(currentRound, player.hasAttackedThisTurn());
+                    } else {
+                        input= randomiseAction(player.hasAttackedThisTurn());
+                    }
+                    action = selectAction(input, player, opponent);
+                    // else, player is computer. Then we need to randomly pick an action for the computer
+                } catch (InvalidInputException e) {
+                    System.out.println(e.getMessage());
+                    System.out.print("Do you want to quit? (Y/N): ");
+                    Prompter.promptQuitGame();
                 }
-                action = selectAction(input, player, opponent);
-                // else, player is computer. Then we need to randomly pick an action for the computer
-            } catch (InvalidInputException e) {
-                System.out.println(e.getMessage());
-                System.out.print("Do you want to quit? (Y/N): ");
-                Prompter.promptQuitGame();
             }
         }
 
