@@ -111,6 +111,22 @@ class SpecialSkillTest {
     }
 
     @Test
+    void useDrainShouldNotDealDamageBelowMinHpAndNotHealAboveMaxHp() {
+        Player attacker = new Player("Seven", new Necromancer());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
+        opponent.setHp(5);
+        attacker.setHp(100);
+
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useDrain(skill);
+
+        int opponentExpectedHp = 0;
+        int attackerExpectedHp = 100;
+        assertEquals(opponentExpectedHp, opponent.getHp());
+        assertEquals(attackerExpectedHp, attacker.getHp());
+    }
+
+    @Test
     void getActionSummaryIncludesActualValuesInsteadOfVariables() {
         Player attacker = new Player("Worf", new Warrior());
         attacker.setHp(20);

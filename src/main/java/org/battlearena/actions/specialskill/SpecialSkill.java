@@ -62,6 +62,15 @@ public class SpecialSkill implements Actionable {
         player.setHp(newHp);
     }
 
+    private void applyHealing(Player player, int amount) {
+        int newHp = player.getHp() + amount;
+        if (newHp > player.getPlayerCharacter().getMaxHp()) {
+            newHp = player.getPlayerCharacter().getMaxHp();
+        }
+
+        player.setHp(newHp);
+    }
+
     private boolean berserkerIsBelowThreshold(int attackerHp) {
         return attackerHp < (attacker.getPlayerCharacter().getMaxHp() * SpecialSkillEnum.BERSERK_THRESHOLD_MULTIPLIER);
     }
@@ -74,8 +83,8 @@ public class SpecialSkill implements Actionable {
     }
 
     public void useDrain(SpecialSkillEnum skill) {
-        opponent.setHp(opponent.getHp() - skill.getInflictOnOpponent());
-        attacker.setHp(attacker.getHp() + skill.getInflictOnSelf());
+        applyDamage(opponent, skill.getInflictOnOpponent());
+        applyHealing(attacker, skill.getInflictOnSelf());
 
         actionSummary = skill.getFlavourText();
     }
