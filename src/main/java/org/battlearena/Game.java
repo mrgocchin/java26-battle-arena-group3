@@ -11,11 +11,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
+import java.util.logging.Logger;
 
 public class Game {
     private CharacterCreator characterCreator;
     private ArrayList<Player> players;
     private Results results;
+    private static final Logger LOG = Logger.getLogger(Game.class.getName());
 
     public Game(Scanner scanner) {
         this.players = new ArrayList<>();
@@ -37,15 +39,19 @@ public class Game {
         System.out.println(results.assignWinner(players));
         MatchHistory matchHistory = new MatchHistory();
         System.out.println("Results from all matches:");
-        matchHistory.showMatchHistory(sendAndRetrieveMatchHistory(matchHistory));
+        try {
+            matchHistory.showMatchHistory(sendAndRetrieveMatchHistory(matchHistory));
+        }catch (Exception e){
+            LOG.warning("Server is unreachable. " + e.getMessage());
+            System.exit(1);
+        }
     }
 
     private List<String> sendAndRetrieveMatchHistory(MatchHistory matchHistory) {
+        String matchSummary = matchHistory.buildMatchSummary(players);
         Client matchHistoryClient = new Client();
 
-        String historyString = matchHistory.buildHistoryString(players);
-
-        return matchHistoryClient.saveMatchAndGetHistory(historyString);
+            return matchHistoryClient.saveMatchAndGetHistory(matchSummary);
     }
 
     private void playTurn() {

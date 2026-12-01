@@ -31,7 +31,7 @@ public class Client {
                         new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true);
                 return true; // Om detta returnerar true, då är man connected.
             } catch (IOException e) {
-                System.out.println("Could not connect to server" + e.getMessage()); // skriv ut felmeddelande
+                System.out.println("Could not connect to server. " + e.getMessage()); // skriv ut felmeddelande
                 disconnect();// Close any partially established connection and reset the fields
                 return false; // har inte lyckats ansluta till servern
             }
