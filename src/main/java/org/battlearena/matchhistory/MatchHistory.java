@@ -8,43 +8,47 @@ import java.util.List;
 
 public class MatchHistory {
 
-    public String buildHistoryString(List<Player> players) {
+    public String buildMatchSummary(List<Player> players) {
         String winner = "";
-        StringBuilder historyLine = new StringBuilder();
+        StringBuilder matchSummary = new StringBuilder();
         for (Player player : players) {
             if (player.isHumanPlayer()) {
-                historyLine.append("Player: ");
+                matchSummary.append("Player: ");
             } else {
-                historyLine.append("Computer: ");
+                matchSummary.append("Computer: ");
             }
 
             if (player.getPlayerStatus() == PlayerStatus.WINNER) {
                 winner = player.getName();
             }
 
-            historyLine.append(player.getName());
-            historyLine.append(", ");
-            historyLine.append(player.getPlayerCharacter().getClass().getSimpleName());
-            historyLine.append(" | ");
+            matchSummary.append(player.getName());
+            matchSummary.append(", ");
+            matchSummary.append(player.getPlayerCharacter().getClass().getSimpleName());
+            matchSummary.append(" | ");
         }
 
         if (winner.isBlank()) {
-            historyLine.append("No one won!");
+            matchSummary.append("No one won!");
         } else {
-            historyLine.append("Winner: ");
-            historyLine.append(winner);
+            matchSummary.append("Winner: ");
+            matchSummary.append(winner);
         }
-        historyLine.append(" | ");
-        historyLine.append("Number of turns: ");
-        historyLine.append(Turn.getTurnCount());
+        matchSummary.append(" | ");
+        matchSummary.append("Number of turns: ");
+        matchSummary.append(Turn.getTurnCount());
 
-        return historyLine.toString();
+        return matchSummary.toString();
     }
 
     public void showMatchHistory(List<String> history) {
-        for (int i = 0; i < history.size(); i++) {
-            System.out.print(i + ". ");
-            System.out.println(history.get(i));
+        if(history == null){
+            System.out.println("History is empty.");
+        } else {
+                for (int i = 0; i < history.size(); i++) {
+                    System.out.print(i + ". ");
+                    System.out.println(history.get(i));
+                }
         }
     }
 }
