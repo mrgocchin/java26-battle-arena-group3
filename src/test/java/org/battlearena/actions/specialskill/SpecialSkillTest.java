@@ -81,11 +81,13 @@ class SpecialSkillTest {
     @Test
     void getActionSummaryIncludesActualValuesInsteadOfVariables() {
         Player attacker = new Player("Worf", new Warrior());
+        attacker.setHp(20);
+        opponent.setHp(30);
         SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
         SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
         specialSkill.useBerserk(skill);
 
-        String expected = "Worf goes berserk on Locutus and deals 20 damage. Locutus's HP: 95. Worf's HP: 100.";
+        String expected = "Worf goes berserk on Locutus and deals 20 damage. Locutus's HP: 10. Worf's HP: 20.";
         String actual = specialSkill.getActionSummary();
         assertEquals(expected, actual);
     }
