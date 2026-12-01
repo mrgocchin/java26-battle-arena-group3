@@ -73,13 +73,9 @@ public class SpecialSkill implements Actionable {
 
     @Override
     public String getActionSummary() {
-        String rawString = actionSummary;
         SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
 
-        return replaceInString(rawString, skill)
-                + " "
-                + opponent.getName() + "'s HP: " + opponent.getHp() + ". "
-                + attacker.getName() + "'s HP: " + attacker.getHp() + ".";
+        return replaceInString(actionSummary, skill);
     }
 
     private String replaceInString(String rawString, SpecialSkillEnum skill) {

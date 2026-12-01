@@ -19,12 +19,6 @@ public class Defend implements Actionable {
 
     @Override
     public String getActionSummary() {
-        String defendSummary = "The " + player.getPlayerCharacter().getName() +
-                " played by " + player.getName() +
-                " is defending themself from the next attack coming from " + opponent.getPlayerCharacter().getName() +
-                " played by " + opponent.getName();
-        return defendSummary;
+        return player.getName() + " moves into defence position and will block the next attack";
     }
-
-
 }

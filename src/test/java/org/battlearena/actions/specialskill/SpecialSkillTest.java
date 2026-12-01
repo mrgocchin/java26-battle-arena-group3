@@ -87,7 +87,7 @@ class SpecialSkillTest {
         SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
         specialSkill.useBerserk(skill);
 
-        String expected = "Worf goes berserk on Locutus and deals 20 damage. Locutus's HP: 10. Worf's HP: 20.";
+        String expected = "Worf goes berserk on Locutus and deals 20 damage";
         String actual = specialSkill.getActionSummary();
         assertEquals(expected, actual);
     }

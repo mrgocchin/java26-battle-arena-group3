@@ -16,7 +16,6 @@ import java.util.List;
 
 public class Turn {
     private static int turnCount = 0;
-    //private int roundsRemaining = 2;
     private TurnType currentRound;
     private Player firstPlayer;
     private Player secondPlayer;
@@ -57,10 +56,10 @@ public class Turn {
         performedActions.add(action);
     }
 
-    public void decreaseRounds(){
-        if(currentRound == TurnType.FIRST_ROUND){
+    public void decreaseRounds() {
+        if (currentRound == TurnType.FIRST_ROUND) {
             currentRound = TurnType.LAST_ROUND;
-        }else if(currentRound == TurnType.LAST_ROUND){
+        } else if (currentRound == TurnType.LAST_ROUND) {
             currentRound = TurnType.OUT_OF_ROUNDS;
         }
     }
@@ -70,8 +69,7 @@ public class Turn {
     }
 
     public void play() {
-        //for (int i = 0; i <= getRoundsRemaining(); i++) {
-        while(!isOutOfRounds()){
+        while (!isOutOfRounds()) {
             try {
                 turnActions(firstPlayer, secondPlayer);
                 turnActions(secondPlayer, firstPlayer);
@@ -86,38 +84,29 @@ public class Turn {
     }
 
     protected void turnActions(Player player, Player opponent) throws ExceededActionException {
-        /*
-            Scenarios:
-                Round 1: Neither player has attacked yet -- OK!
-                Round 2: Player might have attacked, so now we need to check on that:
-                    a) Player has attacked: Exclude Attack from options -- OK!
-                    b) Player has _not_ attacked: Don't prompt player to select action, just force the attack.
-         */
         if (player.getHp() <= 0) {
             return;
         }
 
         if (!player.hasRemainingActions()) {
             return;
-            //throw new ExceededActionException("Player " + player.getName() + " has already used up their actions this turn");
         }
 
         Actionable action = null;
         while (action == null) {
-            //if(roundsRemaining == 1 && !player.hasAttackedThisTurn()){
-            if(currentRound == TurnType.LAST_ROUND && !player.hasAttackedThisTurn()){
+            if (currentRound == TurnType.LAST_ROUND && !player.hasAttackedThisTurn()) {
                 System.out.println("Player " + player.getName() + " has not yet attacked in this turn, thus this is the only available action now.");
                 action = new Attack(player, opponent);
-            } //add an else here
+            }
+
             try {
                 String input;
                 if (player.isHumanPlayer()) {
                     input = Prompter.promptForAction(player.hasAttackedThisTurn());
                 } else {
-                    input= randomiseAction(player.hasAttackedThisTurn());
+                    input = randomiseAction(player.hasAttackedThisTurn());
                 }
                 action = selectAction(input, player, opponent);
-                // else, player is computer. Then we need to randomly pick an action for the computer
             } catch (InvalidInputException e) {
                 System.out.println(e.getMessage());
                 System.out.print("Do you want to quit? (Y/N): ");
@@ -127,10 +116,29 @@ public class Turn {
 
         action.perform();
 
-        System.out.println(action.getActionSummary());
+        System.out.println("> " + action.getActionSummary());
+        printPlayerHealth();
+        System.out.println();
         addPerformedAction(action);
         player.increaseActionCount();
     }
+
+    private void printPlayerHealth() {
+        Player humanPlayer = getHumanPlayer();
+        System.out.println(humanPlayer.getName() + ": " + humanPlayer.getHp() + "hp");
+
+        Player computerPlayer = getComputerPlayer();
+        System.out.println(computerPlayer.getName() + ": " + computerPlayer.getHp() + "hp");
+    }
+
+    private Player getHumanPlayer() {
+        return firstPlayer.isHumanPlayer() ? firstPlayer : secondPlayer;
+    }
+
+    private Player getComputerPlayer() {
+        return firstPlayer.isHumanPlayer() ? secondPlayer : firstPlayer;
+    }
+
 
     public Actionable selectAction(String input, Player player, Player opponent) throws InvalidInputException, ExceededActionException {
         switch (input.toLowerCase().trim()) {
@@ -150,9 +158,9 @@ public class Turn {
         }
     }
 
-    public String randomiseAction(boolean excludeAttack){
+    public String randomiseAction(boolean excludeAttack) {
         List<String> actions = new ArrayList<>();
-        if(!excludeAttack) {
+        if (!excludeAttack) {
             actions.add("attack");
         }
         actions.add("heal");
