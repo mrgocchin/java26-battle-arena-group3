@@ -63,6 +63,21 @@ class SpecialSkillTest {
     }
 
     @Test
+    void useBerserkShouldNotDealDamageBelowMinHp() {
+        Player attacker = new Player("B'Elanna", new Warrior());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
+
+        opponent.setHp(3);
+        attacker.setHp(20);
+
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useBerserk(skill);
+
+        int opponentExpectedHp = 0;
+        assertEquals(opponentExpectedHp, opponent.getHp());
+    }
+
+    @Test
     void useDrainShouldDecreaseOpponentHpAndIncreaseAttackerHp() {
         Player attacker = new Player("Seven", new Necromancer());
         SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
