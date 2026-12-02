@@ -14,6 +14,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import static org.battlearena.Main.LOG;
 
 public class Turn {
     private static int turnCount = 0;
@@ -83,10 +86,15 @@ public class Turn {
                 if (!isOutOfRounds()) {
                     Prompter.promptConfirmNextActionRound();
                     System.out.println();
+                } else {
+                    TimeUnit.MILLISECONDS.sleep(3000);
                 }
             } catch (ExceededActionException e) {
                 // TODO this needs better handling
                 System.out.println(e.getMessage());
+            } catch (InterruptedException e) {
+                LOG.warning("Error: Sleep interrupted");
+
             }
         }
         firstPlayer.resetActionCount();

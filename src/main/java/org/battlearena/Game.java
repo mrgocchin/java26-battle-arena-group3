@@ -11,13 +11,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
-import java.util.logging.Logger;
+
+import static org.battlearena.Main.LOG;
 
 public class Game {
     private CharacterCreator characterCreator;
     private ArrayList<Player> players;
     private Results results;
-    private static final Logger LOG = Logger.getLogger(Game.class.getName());
 
     public Game(Scanner scanner) {
         this.players = new ArrayList<>();
