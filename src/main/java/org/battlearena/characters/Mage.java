@@ -4,7 +4,7 @@ import org.battlearena.actions.specialskill.SpecialSkillEnum;
 
 public class Mage extends Character {
     private static final String NAME = "Mage";
-    private static final int MAX_HP = 100;
+    private static final int MAX_HP = 20;
     private static final int MIN_HP = 0;
     private static final int MIN_ATTACK_DAMAGE = 3;
     private static final int MAX_ATTACK_DAMAGE = 12;

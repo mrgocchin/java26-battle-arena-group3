@@ -2,7 +2,7 @@ package org.battlearena.actions.specialskill;
 
 public enum SpecialSkillEnum {
     BERSERK(20,  5, 0),
-    FIRESTORM(18, 0, 3),
+    FIRESTORM(13, 0, 3),
     DRAIN(10, 0, 5);
 
     public final int inflictOnOpponent;
