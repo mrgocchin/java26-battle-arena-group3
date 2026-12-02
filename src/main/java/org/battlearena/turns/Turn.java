@@ -80,6 +80,10 @@ public class Turn {
                     break;
                 }
                 decreaseRounds();
+                if (!isOutOfRounds()) {
+                    Prompter.promptConfirmNextActionRound();
+                    System.out.println();
+                }
             } catch (ExceededActionException e) {
                 // TODO this needs better handling
                 System.out.println(e.getMessage());

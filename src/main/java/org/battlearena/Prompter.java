@@ -15,6 +15,12 @@ public final class Prompter {
         return scanner.nextLine();
     }
 
+    public static String promptConfirmNextActionRound() {
+        System.out.print("Players are getting ready for next round of actions! Confirm by pressing enter: ");
+
+        return scanner.nextLine();
+    }
+
     public static void promptQuitGame() {
         String response = scanner.nextLine();
         if (response.trim().equalsIgnoreCase("Y")) {
