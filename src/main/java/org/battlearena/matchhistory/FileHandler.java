@@ -7,10 +7,14 @@ import java.nio.file.StandardOpenOption;
 import java.util.List;
 
 public class FileHandler {
-    private static final String PATH = "matchhistory.txt";
+    private String path;
+
+    public FileHandler(String path) {
+        this.path = path;
+    }
 
     private Path getPath() {
-        return Path.of(PATH);
+        return Path.of(path);
     }
 
     public boolean writeToFile(String content) {

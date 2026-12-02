@@ -14,18 +14,18 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FileHandlerTest {
     FileHandler fileHandler;
-    Path path;
+    String path;
 
     @BeforeEach
     void setUp() {
-        fileHandler = new FileHandler();
-        path = Path.of("matchhistory.txt");
+        path = "matchhistory_test.txt";
+        fileHandler = new FileHandler(path);
     }
 
     @AfterEach
     void tearDown() {
         assertDoesNotThrow(() -> {
-            Files.deleteIfExists(path);
+            Files.deleteIfExists(Path.of(path));
         });
     }
 
@@ -36,7 +36,7 @@ class FileHandlerTest {
         boolean actual = fileHandler.writeToFile(content);
 
         assertDoesNotThrow(() -> {
-            assertEquals(content, Files.readAllLines(path).getFirst());
+            assertEquals(content, Files.readAllLines(Path.of(path)).getFirst());
         });
 
         assertTrue(actual);
@@ -50,11 +50,11 @@ class FileHandlerTest {
         expected.add("Winner: Picard | Number of turns: 5");
 
         assertDoesNotThrow(() -> {
-            if (!Files.exists(path)) {
-                Files.createFile(path);
+            if (!Files.exists(Path.of(path))) {
+                Files.createFile(Path.of(path));
             }
             for (String line : expected) {
-                Files.writeString(path, line + System.lineSeparator(), StandardOpenOption.APPEND);
+                Files.writeString(Path.of(path), line + System.lineSeparator(), StandardOpenOption.APPEND);
             }
 
             List<String> actual = fileHandler.getFileContents();
