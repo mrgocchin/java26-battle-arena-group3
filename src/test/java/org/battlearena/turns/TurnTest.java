@@ -69,20 +69,6 @@ class TurnTest {
         });
     }
 
-    /*@Test
-    void turnActionsThrowsExceptionIfPlayerAlreadyUsedUpTheirActions() {
-        Player player = turn.getFirstPlayer();
-
-        assertDoesNotThrow(() -> {
-            player.increaseActionCount();
-            player.increaseActionCount();
-        });
-
-        assertThrows(ExceededActionException.class, () -> {
-           turn.turnActions(player, turn.getSecondPlayer());
-        });
-    }*/
-
     @Test
     void randomiseActionShouldNotReturnAttackIfHasAttackedThisTurnIsTrue(){
         turn.getFirstPlayer().setHasAttackedThisTurn(true);

@@ -16,7 +16,6 @@ public class Player {
     private PlayerStatus playerStatus = PlayerStatus.PLAYING;
     private boolean isHumanPlayer = false;
     private int actionCount = 0;
-    //playerStatus enum instead of isAlive, so only one status at the time is possible.
 
     public Player(String name, Character playerCharacter) {
         this.name = name;
