@@ -35,6 +35,23 @@ class SpecialSkillTest {
     }
 
     @Test
+    void useFirestormShouldNotDealDamageBelowMinHpOnEitherPlayer() {
+        Player attacker = new Player("Picard", new Mage());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
+        attacker.setHp(1);
+        opponent.setHp(10);
+
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useFirestorm(skill);
+
+        int attackerExpectedHp = 0;
+        int opponentExpectedHp = 0;
+
+        assertEquals(attackerExpectedHp, attacker.getHp());
+        assertEquals(opponentExpectedHp, opponent.getHp());
+    }
+
+    @Test
     void useBerserkShouldOnlyDealFullDamageIfBelowThreshold() {
         Player attacker = new Player("Worf", new Warrior());
         SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
@@ -63,6 +80,21 @@ class SpecialSkillTest {
     }
 
     @Test
+    void useBerserkShouldNotDealDamageBelowMinHp() {
+        Player attacker = new Player("B'Elanna", new Warrior());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
+
+        opponent.setHp(3);
+        attacker.setHp(20);
+
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useBerserk(skill);
+
+        int opponentExpectedHp = 0;
+        assertEquals(opponentExpectedHp, opponent.getHp());
+    }
+
+    @Test
     void useDrainShouldDecreaseOpponentHpAndIncreaseAttackerHp() {
         Player attacker = new Player("Seven", new Necromancer());
         SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
@@ -74,6 +106,22 @@ class SpecialSkillTest {
 
         int opponentExpectedHp = 40;
         int attackerExpectedHp = 55;
+        assertEquals(opponentExpectedHp, opponent.getHp());
+        assertEquals(attackerExpectedHp, attacker.getHp());
+    }
+
+    @Test
+    void useDrainShouldNotDealDamageBelowMinHpAndNotHealAboveMaxHp() {
+        Player attacker = new Player("Seven", new Necromancer());
+        SpecialSkill specialSkill = new SpecialSkill(attacker, opponent);
+        opponent.setHp(5);
+        attacker.setHp(100);
+
+        SpecialSkillEnum skill = attacker.getPlayerCharacter().getSpecialSkill();
+        specialSkill.useDrain(skill);
+
+        int opponentExpectedHp = 0;
+        int attackerExpectedHp = 100;
         assertEquals(opponentExpectedHp, opponent.getHp());
         assertEquals(attackerExpectedHp, attacker.getHp());
     }
