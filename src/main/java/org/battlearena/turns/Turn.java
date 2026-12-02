@@ -11,6 +11,7 @@ import org.battlearena.player.Player;
 import org.battlearena.actions.Actionable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -64,12 +65,20 @@ public class Turn {
         return currentRound.isOutOfRounds();
     }
 
-    public void play() {
+    public boolean play() {
         System.out.println(firstPlayer.getName() + " starts.");
+        boolean isGameOver = false;
+
         while (!isOutOfRounds()) {
             try {
-                turnActions(firstPlayer, secondPlayer);
-                turnActions(secondPlayer, firstPlayer);
+                isGameOver = turnActions(firstPlayer, secondPlayer);
+                if (isGameOver) {
+                    break;
+                }
+                isGameOver = turnActions(secondPlayer, firstPlayer);
+                if (isGameOver) {
+                    break;
+                }
                 decreaseRounds();
             } catch (ExceededActionException e) {
                 // TODO this needs better handling
@@ -78,15 +87,23 @@ public class Turn {
         }
         firstPlayer.resetActionCount();
         secondPlayer.resetActionCount();
+
+        return isGameOver;
     }
 
-    protected void turnActions(Player player, Player opponent) throws ExceededActionException {
+    private boolean isGameOver() {
+        Results results = new Results();
+
+        return !results.alivePlayersCheck(new ArrayList<>(Arrays.asList(firstPlayer, secondPlayer)));
+    }
+
+    protected boolean turnActions(Player player, Player opponent) throws ExceededActionException {
         if (player.getHp() <= 0) {
-            return;
+            return true;
         }
 
         if (!player.hasRemainingActions()) {
-            return;
+            return false;
         }
 
         Actionable action = null;
@@ -122,6 +139,8 @@ public class Turn {
         System.out.println();
         addPerformedAction(action);
         player.increaseActionCount();
+
+        return isGameOver();
     }
 
     private void printPlayerHealth() {
@@ -139,7 +158,6 @@ public class Turn {
     private Player getComputerPlayer() {
         return firstPlayer.isHumanPlayer() ? secondPlayer : firstPlayer;
     }
-
 
     public Actionable selectAction(String input, Player player, Player opponent) throws InvalidInputException, ExceededActionException {
         switch (input.toLowerCase().trim()) {
@@ -167,7 +185,6 @@ public class Turn {
         actions.add("heal");
         actions.add("defend");
         actions.add("special");
-
 
         Collections.shuffle(actions);
 

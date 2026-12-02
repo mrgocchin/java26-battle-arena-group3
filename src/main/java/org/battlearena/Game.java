@@ -34,18 +34,25 @@ public class Game {
     }
 
     private void displayIntro() {
-        System.out.println("<====I=O   Welcome to Battle Arena   O=I====>");
-        System.out.println();
+        System.out.println("""
+                          /\\
+                          )(------------------------------\\
+                  (//////(**)>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>)
+                          )(------------------------------/
+                          \\/
+                """
+        );
+        System.out.println("<====I=O   Welcome to  B A T T L E  A R E N A   O=I====>\n");
 
         System.out.println("> You step into a large arena. The crowd cheers and calls for blood.");
-        System.out.println("> You know there are only two ways to leave this place; dead or alive ...");
-        System.out.println();
+        System.out.println("> You know there are only two ways to leave this place; dead or alive ...\n");
     }
 
     private void playGame() {
+        boolean isGameOver;
         do {
-            playTurn();
-        } while (!isGameOver());
+            isGameOver = playTurn();
+        } while (!isGameOver);
 
         System.out.println(results.assignWinner(players));
         MatchHistory matchHistory = new MatchHistory();
@@ -53,7 +60,7 @@ public class Game {
 
         try {
             matchHistory.showMatchHistory(sendAndRetrieveMatchHistory(matchHistory));
-        }catch (Exception e){
+        } catch (Exception e) {
             LOG.warning("Server is unreachable. " + e.getMessage());
             System.exit(1);
         }
@@ -63,10 +70,10 @@ public class Game {
         String matchSummary = matchHistory.buildMatchSummary(players);
         Client matchHistoryClient = new Client();
 
-            return matchHistoryClient.saveMatchAndGetHistory(matchSummary);
+        return matchHistoryClient.saveMatchAndGetHistory(matchSummary);
     }
 
-    private void playTurn() {
+    private boolean playTurn() {
         Turn turn = new Turn();
 
         Collections.shuffle(players);
@@ -77,15 +84,18 @@ public class Game {
 
         turn.setFirstPlayer(firstPlayer);
         turn.setSecondPlayer(secondPlayer);
-        turn.play();
-        System.out.println();
-        System.out.println("***************************************");
-        System.out.println("Turn " + Turn.getTurnCount() + " has ended");
-        System.out.println("***************************************");
-        System.out.println();
+        boolean isGameOver = turn.play();
+
+        if (!isGameOver) {
+            displayTurnCount();
+        }
+
+        return isGameOver;
     }
 
-    private boolean isGameOver() {
-        return !results.alivePlayersCheck(players);
+    private void displayTurnCount() {
+        System.out.println("\n***************************************");
+        System.out.println("Turn " + Turn.getTurnCount() + " has ended");
+        System.out.println("***************************************\n");
     }
 }
