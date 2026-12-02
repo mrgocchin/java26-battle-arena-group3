@@ -7,6 +7,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public class Server {
+    private static final String PATH = "matchhistory.txt";
+
     public static void main(String[] args) {
         try (ServerSocket server = new ServerSocket(5000)) {
             System.out.println("Server starts on port 5000");
@@ -44,7 +46,7 @@ public class Server {
     }
 
     private static void saveMatchSendHistory(String lastMatchSummary, PrintWriter out) {
-        FileHandler fileHandler = new FileHandler();
+        FileHandler fileHandler = new FileHandler(PATH);
 
         boolean fileSaved = (fileHandler.writeToFile(lastMatchSummary));
 

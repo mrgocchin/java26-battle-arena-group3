@@ -45,8 +45,9 @@ public class MatchHistory {
         if(history == null){
             System.out.println("History is empty.");
         } else {
-                for (int i = 1; i < history.size(); i++) {
-                    System.out.print(i + ". ");
+                for (int i = 0; i < history.size(); i++) {
+                    int rowCount = i + 1;
+                    System.out.print(rowCount + ". ");
                     System.out.println(history.get(i));
                 }
         }
