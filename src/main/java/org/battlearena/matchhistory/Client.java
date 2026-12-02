@@ -19,52 +19,44 @@ public class Client {
 
     }
 
-
-    // Establish a connection to the server if one is not already open.
-    // Return true if a connection exists or was successfully established.
     private boolean connect() {
         if (!isConnected()) {
             try {
-                socket = new Socket("localhost", 5000); //Man öppnar en socket, en port
-                socketReader = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));// Läser in information i bytes via socket.
+                socket = new Socket("localhost", 5000); 
+                socketReader = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
                 socketWriter = new PrintWriter(
                         new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true);
-                return true; // Om detta returnerar true, då är man connected.
+                return true; 
             } catch (IOException e) {
-                System.out.println("Could not connect to server. " + e.getMessage()); // skriv ut felmeddelande
-                disconnect();// Close any partially established connection and reset the fields
-                return false; // har inte lyckats ansluta till servern
+                System.out.println("Could not connect to server. " + e.getMessage()); 
+                disconnect();
+                return false; 
             }
         } else {
-            return true; // vi är redan anslutna till servern.
+            return true;
         }
     }
 
-    //returnera true om vi är anslutna.
     private boolean isConnected() {
-        return socketWriter != null && socket != null && !socket.isClosed(); //Om socketWriter finns, då är vi connected.
+        return socketWriter != null && socket != null && !socket.isClosed();
     }
 
-    // Send the match summary to the server.
-    // Return true if the connection exists and the message is sent through the writer
     public boolean relayMatchSummary(String matchSummary) {
         if (connect()) {
-            socketWriter.println(matchSummary);// Send the match summary as a line of text
+            socketWriter.println(matchSummary);
             return true;
         } else {
             return false;
         }
     }
 
-    // Receive the complete match history from the server.
-    // Read one line at a time until the server sends the END marker.
     public List<String> getGameHistory() throws IOException {
         if (connect()) {
-            //det är garanterat att vi är connected
+        
             ArrayList<String> gameHistory = new ArrayList<>();
             String response;
             while (true) {
-                response = socketReader.readLine(); //läs varje rad som servern skickar tillbaka
+                response = socketReader.readLine();
                 if (response == null) {
                     System.out.println("Server connection closed before end transmission");
                     return null;
@@ -77,16 +69,14 @@ public class Client {
                     System.out.println(response);
                     return null;
                 }
-                gameHistory.add(response); //lägg till serverns svar i historiken
+                gameHistory.add(response);
             }
-            return gameHistory; //returnera all game history som vi har fått från servern
+            return gameHistory;
         } else {
             return null;
         }
     }
 
-    // Send the match summary to the server and retrieve the updated match history.
-    // Disconnect from the server after the operation, regardless of its outcome
     public List<String> saveMatchAndGetHistory(String matchSummary) {
         if (connect()) {
             try {
@@ -95,7 +85,7 @@ public class Client {
                     return null;
                 }
 
-                return getGameHistory(); // Receive and return the updated match history
+                return getGameHistory();
 
             } catch (IOException e) {
                 System.out.println("Error receiving match history: " + e.getMessage());
@@ -107,7 +97,7 @@ public class Client {
             return null;
         }
     }
-    // Close the socket and reset the connection-related fields.
+
     private void disconnect() {
         try {
             if (socket != null) {

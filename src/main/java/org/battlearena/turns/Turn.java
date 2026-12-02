@@ -90,7 +90,6 @@ public class Turn {
                     TimeUnit.MILLISECONDS.sleep(3000);
                 }
             } catch (ExceededActionException e) {
-                // TODO this needs better handling
                 System.out.println(e.getMessage());
             } catch (InterruptedException e) {
                 LOG.warning("Error: Sleep interrupted");
@@ -139,9 +138,7 @@ public class Turn {
                 System.out.print("Do you want to quit? (Y/N): ");
                 Prompter.promptQuitGame();
             }
-        }
-
-            
+        }    
         }
 
         action.perform();
