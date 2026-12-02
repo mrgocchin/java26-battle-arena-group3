@@ -98,7 +98,8 @@ public class Turn {
             if (currentRound == TurnType.LAST_ROUND && !player.hasAttackedThisTurn()) {
                 System.out.println("Player " + player.getName() + " has not yet attacked in this turn, thus this is the only available action now.");
                 action = new Attack(player, opponent);
-            }else{try {
+            }else{
+                try {
                 String input;
                 if (player.isHumanPlayer()) {
                     input = Prompter.promptForAction(player.hasAttackedThisTurn());
